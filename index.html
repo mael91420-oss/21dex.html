@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>📓ZYPHERON FAMILY ☠️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Playfair Display', serif;
+  background:radial-gradient(circle,#050505,#000);
+  color:#d4af37;
+  display:flex;
+  justify-content:center;
+}
+
+.container {
+  width:100%;
+  max-width:500px;
+  padding:15px;
+}
+
+.card {
+  background:rgba(255,215,0,0.05);
+  border:1px solid rgba(212,175,55,0.3);
+  box-shadow:0 0 15px rgba(212,175,55,0.2);
+  padding:15px;
+  margin-bottom:15px;
+  border-radius:10px;
+}
+
+input, textarea, select {
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  background:black;
+  color:#d4af37;
+  border:1px solid #d4af37;
+}
+
+button {
+  margin-top:10px;
+  padding:12px;
+  width:100%;
+  background:#d4af37;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.preview {
+  margin-top:15px;
+  padding:15px;
+  background:black;
+  border:1px solid #d4af37;
+  color:#ffd700;
+  white-space:pre-wrap;
+}
+
+.footer {
+  text-align:center;
+  font-size:12px;
+  color:#d4af37;
+  padding:10px;
+  margin-top:20px;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+<h2>☠️ ZYPHERON PANEL 📓</h2>
+</div>
+
+<div class="card">
+
+<select id="lang">
+<option value="fr">Français</option>
+<option value="en">English</option>
+</select>
+
+<input id="target" placeholder="Numéro cible">
+<textarea id="desc" placeholder="Colle ici le texte généré"></textarea>
+
+<button onclick="generateIA()">⚡ Générer IA</button>
+
+<div id="preview" class="preview"></div>
+
+<button onclick="sendMail()">📧 Envoyer ZYP¹⁵</button>
+
+</div>
+
+<div class="footer">
+® MR DEVIS PRIME FATHER ZYPHERON
+</div>
+
+</div>
+
+<script>
+
+async function generateIA(){
+
+let prompt = `
+Langue: ${lang.value}
+Numéro cible: ${target.value}
+Description: ${desc.value}
+
+Rédige un rapport extrêmement détaillé, long et percutant.
+
+Le texte doit :
+- être unique et non répétitif
+- avoir un ton professionnel, sérieux et crédible
+- être structuré en plusieurs sections claires
+- contenir une analyse approfondie et argumentée
+- donner une impression d’urgence et d’importance réelle
+- être rédigé comme un signalement officiel de haut niveau
+
+Structure obligatoire :
+1. 📌 Titre impactant
+2. 📞 Informations principales (numéro / cible)
+3. ⚠️ Description complète et détaillée des faits
+4. 🔍 Analyse approfondie de la situation
+5. 🚨 Évaluation du niveau de gravité
+6. 🧠 Conclusion forte et recommandation
+
+Contraintes :
+- minimum 1500 mots
+- vocabulaire riche et varié
+- aucune répétition
+- style fluide et naturel
+- emojis sobres et professionnels (⚠️ 🚨 📌)
+
+Le texte doit être suffisamment convaincant pour être pris au sérieux immédiatement.
+
+Termine par :
+
+━━━━━━━━━━━━━━━━━━━━━━
+MR DEVIS PRIME FATHER ZYPHERON
+ZYPHERON SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━
+`;
+
+let res = await fetch("https://api.openai.com/v1/chat/completions", {
+method:"POST",
+headers:{
+"Authorization":"Bearer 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", // 🔴 🔴 🔴 MET TA CLÉ ICI 🔴 🔴 🔴
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+model:"gpt-4o-mini",
+messages:[{role:"user",content:prompt}]
+})
+});
+
+let data = await res.json();
+let texte = data.choices?.[0]?.message?.content || "Erreur IA";
+
+// forcer signature
+texte += `
+
+━━━━━━━━━━━━━━━━━━━━━━
+MR DEVIS PRIME FATHER ZYPHERON
+ZYPHERON SYSTEM SPAM 
+━━━━━━━━━━━━━━━━━━━━━━
+`;
+
+// affichage
+preview.innerHTML = texte.replace(/\n/g,"<br>");
+
+// stocker
+window.generatedText = texte;
+
+// message utilisateur
+alert("📋 Copie le texte généré puis colle-le dans la description !");
+
+}
+
+// ENVOI
+function sendMail(){
+
+if(!window.generatedText){
+alert("❌ Génère d'abord le texte !");
+return;
+}
+
+if(desc.value !== window.generatedText){
+alert("❌ Tu dois coller exactement le texte généré !");
+return;
+}
+
+let emails = "support@whatsapp.com,help@whatsapp.com,support@support.whatsapp.com,support@whatsapp.com, accessibility@support.whatsapp.com,noreply@whatsapp.com,admin@whatsapp.com,assistance@whatsapp.com,service@whatsapp.com,info@whatsapp.com,help@whatsapp.com,help@support.whatsapp.com,smb_web@support.whatsapp.com,iphone@support.whatsapp.com,android@support.whatsapp.com";
+
+let subject = "ZYP¹⁵ | Rapport prioritaireDemande de révision prioritaire concernant un compte présentant des comportements potentiellement non conformes aux conditions d’utilisation merci de bien vouloir prêter attention CORDIALEMENT LA FAMILLE ZYPHERON👨‍💻📓 ¹⁵"";
+
+let body = `
+📓 ZYPHERON REPORT
+
+${desc.value}
+
+⚠️ Merci de traiter rapidement.
+`;
+
+window.location.href =
+`mailto:${emails}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+}
+
+</script>
+
+</body>
+</html>
